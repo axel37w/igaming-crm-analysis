@@ -4,7 +4,7 @@ SQL analysis of player behaviour for a CRM team: who churns, which acquisition c
 
 **Data:** synthetic iGaming dataset — 50 players, 85 transactions, 78 daily activity records, January 2022 to May 2023. Built for practice, so the numbers illustrate the method rather than a real operation. Limitations are listed at the bottom.
 
-**Stack:** MySQL 8.
+**Stack:** MySQL 8, Python (pandas).
 
 ---
 
@@ -96,6 +96,30 @@ The query runs, but the output is not usable, and that is the finding:
 
 Reported as-is rather than dropped: checking whether the data can support the question is part of the work.
 
+### 6. The same data in pandas
+
+[`igaming_analysis.ipynb`](igaming_analysis.ipynb)
+
+Three questions answered in Python rather than SQL: deposits per registered
+player by channel, first-deposit conversion by channel, and net revenue by
+value segment.
+
+| Question | Result |
+|---|---|
+| Deposits per registered player | Email €899, Affiliate €772, Organic €356, Paid Search €151 |
+| Reached first deposit | Organic 75.0%, Email 55.6%, Paid Search 46.7%, Affiliate 40.0% |
+| Net revenue by segment | High Value 75.6%, Mid Value 20.4%, Low Value 4.0% |
+
+The conversion figures reproduce finding 2 exactly, which is the point of
+running them twice: two tools, same data, same answer.
+
+Read together, the first two say something neither says alone. Affiliate
+converts the fewest registered players but its depositors are the largest —
+roughly €1,900 each against €470 from Organic. Fewer payers, bigger ones.
+
+**For a CRM team:** Organic produces volume worth retaining, Affiliate
+produces value worth protecting. The two should not share an onboarding flow.
+
 ---
 
 ## Data limitations
@@ -115,3 +139,4 @@ Reported as-is rather than dropped: checking whether the data can support the qu
 | [`03_cohort_retention.sql`](03_cohort_retention.sql) | month-1 and month-2 return rate by registration cohort |
 | [`04_rfm_segmentation.sql`](04_rfm_segmentation.sql) | RFM scores per player, plus a rollup by combination |
 | [`05_net_revenue_by_channel.sql`](05_net_revenue_by_channel.sql) | net revenue per acquired player, by channel |
+| [`igaming_analysis.ipynb`](igaming_analysis.ipynb) | three of the same questions in pandas, with conclusions |
