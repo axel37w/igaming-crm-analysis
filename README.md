@@ -4,7 +4,8 @@ SQL analysis of player behaviour for a CRM team: who churns, which acquisition c
 
 **Data:** synthetic iGaming dataset — 50 players, 85 transactions, 78 daily activity records, January 2022 to May 2023. Built for practice, so the numbers illustrate the method rather than a real operation. Limitations are listed at the bottom.
 
-**Stack:** MySQL 8, Python (pandas).
+**Stack:** MySQL 8, Python (pandas), Tableau.
+**Dashboard:** [the same data in Tableau Public](https://public.tableau.com/app/profile/alex.d3778/viz/iGamingCRManalysisdeposits/Dashboard1) — deposits by acquisition channel, by value segment and by month.
 
 ---
 
